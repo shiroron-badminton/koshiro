@@ -1,0 +1,19 @@
+<h1>自分の題名</h1>
+<h3>一覧ページ</h3>
+<%= link_to "新規投稿へ", new_tweet_path %>
+<div class="tweets-container">
+<% if user_signed_in? %>
+  <%= link_to "マイページへ", user_path(current_user.id) %>
+<% end %>
+
+  <% @tweets.each do |t| %>
+    <div class="tweet">
+          <%= t.user.email %>  
+    <%= t.name %>
+      <%= t.body %>
+      <%= link_to "詳細へ", tweet_path(t.id) %>
+      <%= link_to "編集する", tweet_path(t.id) %>
+      <%= button_to "削除する", tweet_path(t.id), method: :delete %> 
+    </div>
+  <% end %>
+</div>
